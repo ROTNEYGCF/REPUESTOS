@@ -1,0 +1,30 @@
+# Render Blueprint — MotoRepuestos
+# Para desplegar: Render Sidebar > Blueprints > New Blueprint Group
+services:
+  - type: web
+    name: moto-inventario
+    env: docker
+    plan: free
+    region: oregon # O la que prefieras
+    healthCheckPath: /api/dashboard
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: NODE_VERSION
+        value: "18"
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_PATH
+        value: ./inventario.db # En el plan FREE, esto se reinicia cada vez.
+
+# NOTA: Si deseas persistencia real (que no se borren tus productos):
+# 1. Cambia 'plan: free' a 'plan: starter'
+# 2. Descomenta las líneas de abajo para añadir un disco de 1GB ($7/mes aprox)
+#
+#    disk:
+#      name: db-data
+#      mountPath: /data
+#      sizeGB: 1
+#    envVars:
+#      - key: DATABASE_PATH
+#        value: /data/inventario.db
